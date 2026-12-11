@@ -11,7 +11,29 @@
 [<img src="https://img.shields.io/static/v1?label=&message=JavaScript&color=brightgreen" />](https://github.com/topics/javascript) [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping) [<img src="https://img.shields.io/static/v1?label=&message=Rotating%20Proxies&color=blueviolet" />](https://github.com/topics/rotating-proxies)
 - [Requirements](#requirements)
 - [Integrating Datacenter Proxies](#integrating-datacenter-proxies)
+- [What is Puppeteer proxy integration?](#what-is-puppeteer-proxy-integration)
 - [Integrating Residential Proxies](#integrating-residential-proxies)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+This repository shows how to run [Puppeteer](https://pptr.dev/) through
+[Oxylabs' proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877) — launching Chromium behind a proxy server, authenticating,
+pulling a rotating address from the Proxy API, and pinning requests to a chosen country.
+
+## What is Puppeteer proxy integration?
+
+[Puppeteer](https://pptr.dev/) drives a headless Chrome or Chromium browser from Node.js.
+Integrating a proxy means launching that browser with an Oxylabs exit node set as its proxy
+server, so every request the page makes — the document, its scripts, its images — leaves through
+that address.
+
+Chromium takes the proxy as a launch argument and asks for credentials through an authentication
+event, which is why the setup differs slightly between [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877) and
+[Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877). Both are covered below, along with country-specific entry
+nodes.
+
 ## Requirements
 
 ### Puppeteer
@@ -144,4 +166,55 @@ In this example, `us-pr.oxylabs.io:10000` is the country specific entry point fo
 
 Another example is `gb-pr.oxylabs.io:20000`, which is the country specific entry point for the United Kingdom.
 
-For a complete list of all entry points, see [Country Specific Entry Nodes](https://oxy.yt/KrKF)
+For a complete list of all entry points, see [Country Specific Entry Nodes](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877)
+
+## Practical use cases
+
+| Use case | What the integration gives you |
+| --- | --- |
+| Rendered page collection | A full Chromium render of a page, fetched through a chosen exit IP |
+| Geo-targeted browsing | The same page loaded from a specific country entry node, to see the local version |
+| Screenshot and PDF capture | A visual record of what the page looks like from a given market |
+| Session-based flows | A multi-step journey held on a consistent IP, for pages that depend on earlier steps |
+| Ad and content verification | What a page actually renders in a market, rather than what it is meant to render |
+| Automated QA | A site exercised from several regions as part of a test suite |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Where do I put the proxy credentials?
+
+Chromium does not accept a username and password in the `--proxy-server` argument. Authenticate with `page.authenticate({ username, password })` before the first navigation, as the examples below do.
+
+### Should I use Datacenter or Residential Proxies?
+
+Datacenter Proxies are faster and cheaper per request and suit high-volume collection. Residential Proxies use addresses assigned by consumer ISPs and suit targets that scrutinise the IP. Both are shown below.
+
+### Can I give each browser page its own IP?
+
+A proxy set with `--proxy-server` applies to the whole browser instance. To use different exit IPs at the same time, launch one browser per IP, or use the rotating endpoint so each new browser gets a fresh address.
+
+### How do I target a specific country?
+
+Use that country's entry node, for example `us-pr.oxylabs.io:10000`. The full list is in the [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877).
+
+## Learn more
+
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877) — the products used in this guide
+- [Residential Proxies documentation](https://developers.oxylabs.io/products/proxies/residential-proxies?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877)
+- [Pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877)
+- [All proxy integrations](https://github.com/oxylabs/proxy-integrations) — the same guide for Selenium, Playwright, aiohttp, Scrapy and more
+- [Oxylabs documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=puppeteer-proxy-integration-js&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
